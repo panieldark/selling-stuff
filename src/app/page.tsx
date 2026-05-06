@@ -25,6 +25,18 @@ export default async function Home() {
               Hi! I&apos;m moving in two days, and am doing a flash sale on <em>everything</em>.
             </p>
             <p>
+              ALSO selling my 2011 BMW 328i, come check it out free of hassle!{" "}
+              <a
+                href="https://www.facebook.com/marketplace/item/2027996161467565"
+                className="underline decoration-zinc-400 underline-offset-2"
+              >
+                Facebook Marketplace
+              </a>
+              . There are quite a few inquiries (42 people from marketplace), but will prioritize
+              neighbor residents as its more trustworthy + convenient to check out + I am on a time
+              crunch!
+            </p>
+            <p>
               I&apos;m thinking this will be convenient (moving furniture/visiting is easy from the
               same complex), and useful especially for people who have just moved in, or are simply
               looking to pickup easy living items.
