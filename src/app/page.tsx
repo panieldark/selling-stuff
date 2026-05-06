@@ -42,7 +42,7 @@ export default async function Home({
             <p>Open door, just come by and have a look, no hassle! I will leave you to yourself.</p>
             <div className="space-y-1 pt-2">
               <p>Apt 3081</p>
-              <p>5712949632</p>
+              <p>(571) 294 - 9632</p>
               <p>Daniel</p>
             </div>
           </div>
