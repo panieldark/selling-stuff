@@ -39,6 +39,20 @@ export default async function Home() {
               have time to add. Just ask in person, I will give a good deal!
             </p>
             <p>Open door, just come by and have a look, no hassle! I will leave you to yourself.</p>
+            <div className="space-y-1">
+              <p>Times to come by:</p>
+              <p>Wednesday, May 6 (Today): 3pm-9pm</p>
+              <p>
+                Thursday, May 7: 8am-9pm (will likely update these times early Thursday morning)
+              </p>
+              <p>
+                If these don&apos;t work for you, you can text me to coordinate a time to drop by.
+              </p>
+              <p>
+                Note: Items displayed here do not guarantee they are still available. First come
+                first serve!
+              </p>
+            </div>
             <div className="space-y-1 pt-2">
               <p>Apt 3081</p>
               <p>(571) 294 - 9632</p>

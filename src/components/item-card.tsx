@@ -71,6 +71,9 @@ export function ItemCard({ item }: { item: SaleItem }) {
         <div className="flex items-start justify-between gap-4 md:contents">
           <div className="space-y-1 md:min-w-0">
             <p className="text-[13px] font-medium tracking-[0.02em] text-black">{item.title}</p>
+            {item.description ? (
+              <p className="text-[12px] text-zinc-500">{item.description}</p>
+            ) : null}
             {item.bundleLabel ? (
               <p className="text-[12px] text-zinc-500">{item.bundleLabel}</p>
             ) : null}

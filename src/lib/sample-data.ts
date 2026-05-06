@@ -86,9 +86,9 @@ export const sampleItems: SaleItem[] = [
   item(
     "item-6",
     "Comfy couch",
-    50,
-    "Original $600.",
-    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUYpZiqcFOb7ytd6aKcFkAqCwnx80Nfjzl5TVR"],
+    100,
+    "85x38x33. Original $600.",
+    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUTAwDt6IkvzTcpuPh0GQJCg3KWFM7UdXjxDbt"],
   ),
   item(
     "item-7",
@@ -152,6 +152,68 @@ export const sampleItems: SaleItem[] = [
     null,
     "",
     ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUFEWyVO8TsGQvdLmeHB7Ofw4Yhpr1UMEJixoN"],
+  ),
+  item(
+    "item-16",
+    'Smart 65" 4K TV',
+    200,
+    "Internet, Netflix, other apps.",
+    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUfHHiAriS7KrmXnidp2zPC53atYwQVMo6GLsD"],
+  ),
+  item(
+    "item-17",
+    "Soundbar with subwoofer",
+    250,
+    "",
+    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOULtbSjJoAlEIjWSuUaTB6q9mrZ0Q4CFyvbiM2"],
+  ),
+  item(
+    "item-18",
+    "Extendable coffee table",
+    80,
+    '19x46x18".',
+    [
+      "https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUk66OlcQLa0TkAiyEwoWDm9rbNx8uv6sJBV5U",
+      "https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOU8p8WlAQQLzmAUiy9D5MoRga37SdFbHPpqTjI",
+    ],
+  ),
+  item(
+    "item-19",
+    "Herman Miller chair 1",
+    200,
+    "Bought $795.",
+    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUCeBnaPddvZu1kySTAPeMnH3m98RF45VGI6Cf"],
+  ),
+  item(
+    "item-20",
+    "Herman Miller chair 2",
+    250,
+    "Bought $650.",
+    [
+      "https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOU0KXHYCDKREtd68T7ePSVwUmJW09pvyHFlzjB",
+      "https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUP8IXruCE54lCpD7RHbYuM2iQswz3Xy1cSOLa",
+    ],
+  ),
+  item(
+    "item-21",
+    "IKEA JANINGE barstools",
+    100,
+    "2x. $50 each. Originally $175 each.",
+    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUlY9ZbOfNJM84jfUpPrsgi10wKZEaIGzX69h5"],
+  ),
+  item(
+    "item-22",
+    "IKEA POANG lounge chair + footrest",
+    40,
+    "Bought $149.",
+    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUFwBJdg8TsGQvdLmeHB7Ofw4Yhpr1UMEJixoN"],
+  ),
+  item(
+    "item-23",
+    "Air purifier",
+    40,
+    "2x available. $40 each, $60 for both. Originally $100 each.",
+    ["https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUzZpI7uGjZiL36qvnzhaT1BPQeJVCMctDdErm"],
   ),
 ];
 
