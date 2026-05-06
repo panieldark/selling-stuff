@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 
-import { CATEGORIES, CONDITIONS, DEFAULT_PICKUP_LOCATION, ROOMS, STATUS_OPTIONS } from "@/lib/constants";
+import { DEFAULT_PICKUP_LOCATION, STATUS_OPTIONS } from "@/lib/constants";
 import { compressImageFile } from "@/lib/image";
 import type { Inquiry, SaleItem } from "@/lib/types";
 import { useUploadThing } from "@/lib/uploadthing";
@@ -24,9 +24,6 @@ type ImageDraft = {
 type ItemFormState = {
   title: string;
   price: string;
-  room: SaleItem["room"];
-  category: SaleItem["category"];
-  condition: SaleItem["condition"];
   status: SaleItem["status"];
   description: string;
   pickupLocation: string;
@@ -49,9 +46,6 @@ export function AdminClient({
   const [form, setForm] = useState<ItemFormState>({
     title: "",
     price: "",
-    room: ROOMS[0],
-    category: CATEGORIES[0],
-    condition: CONDITIONS[1],
     status: STATUS_OPTIONS[0],
     description: "",
     pickupLocation: DEFAULT_PICKUP_LOCATION,
@@ -75,10 +69,7 @@ export function AdminClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title: form.title,
-          price: Number(form.price),
-          room: form.room,
-          category: form.category,
-          condition: form.condition,
+          price: form.price.trim() ? Number(form.price) : null,
           status: form.status,
           description: form.description,
           pickupLocation: form.pickupLocation,
@@ -102,9 +93,6 @@ export function AdminClient({
       setForm({
         title: "",
         price: "",
-        room: ROOMS[0],
-        category: CATEGORIES[0],
-        condition: CONDITIONS[1],
         status: STATUS_OPTIONS[0],
         description: "",
         pickupLocation: DEFAULT_PICKUP_LOCATION,
@@ -237,12 +225,10 @@ export function AdminClient({
             <input
               value={form.price}
               onChange={(event) => setForm((current) => ({ ...current, price: event.target.value }))}
+              placeholder="Optional"
               className="h-11 w-full border border-zinc-200 px-3 outline-none focus:border-black"
             />
           </label>
-          <SelectField label="Room" value={form.room} onChange={(value) => setForm((current) => ({ ...current, room: value as SaleItem["room"] }))} options={ROOMS} />
-          <SelectField label="Category" value={form.category} onChange={(value) => setForm((current) => ({ ...current, category: value as SaleItem["category"] }))} options={CATEGORIES} />
-          <SelectField label="Condition" value={form.condition} onChange={(value) => setForm((current) => ({ ...current, condition: value as SaleItem["condition"] }))} options={CONDITIONS} />
           <SelectField label="Status" value={form.status} onChange={(value) => setForm((current) => ({ ...current, status: value as SaleItem["status"] }))} options={STATUS_OPTIONS} />
         </div>
 
@@ -422,9 +408,11 @@ export function AdminClient({
               <div key={item.id} className="flex items-center justify-between gap-4 border-b border-zinc-200 pb-3">
                 <div>
                   <p className="text-sm font-medium text-black">{item.title}</p>
-                  <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
-                    {formatPrice(item.price)} / {item.room}
-                  </p>
+                  {item.price !== null ? (
+                    <p className="text-xs uppercase tracking-[0.18em] text-zinc-500">
+                      {formatPrice(item.price)}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="flex items-center gap-3">
                   <StatusBadge status={item.status} />

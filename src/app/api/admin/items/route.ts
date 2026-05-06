@@ -3,6 +3,11 @@ import { z } from "zod";
 
 import { createItem } from "@/db/queries";
 import { isAdminAuthenticated } from "@/lib/admin";
+import {
+  DEFAULT_CATEGORY,
+  DEFAULT_CONDITION,
+  DEFAULT_ROOM,
+} from "@/lib/constants";
 
 const imageSchema = z.object({
   id: z.string(),
@@ -13,20 +18,8 @@ const imageSchema = z.object({
 
 const createItemSchema = z.object({
   title: z.string().min(3),
-  price: z.number().int().nonnegative(),
+  price: z.number().int().nonnegative().nullable(),
   status: z.enum(["available", "reserved", "sold"]),
-  category: z.enum([
-    "furniture",
-    "decor",
-    "lighting",
-    "kitchenware",
-    "electronics",
-    "storage",
-    "clothing",
-    "other",
-  ]),
-  room: z.enum(["bedroom", "living/office", "kitchen", "closet"]),
-  condition: z.enum(["new", "excellent", "good", "fair"]),
   description: z.string().min(3),
   pickupLocation: z.string().min(3),
   bundleLabel: z.string().nullable(),
@@ -44,6 +37,11 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid item payload." }, { status: 400 });
   }
 
-  const item = await createItem(payload.data);
+  const item = await createItem({
+    ...payload.data,
+    category: DEFAULT_CATEGORY,
+    room: DEFAULT_ROOM,
+    condition: DEFAULT_CONDITION,
+  });
   return NextResponse.json({ item });
 }

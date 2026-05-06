@@ -14,6 +14,9 @@ export const CATEGORIES = [
 export const CONDITIONS = ["new", "excellent", "good", "fair"] as const;
 
 export const STATUS_OPTIONS = ["available", "reserved", "sold"] as const;
+export const DEFAULT_ROOM = "living/office" as const;
+export const DEFAULT_CATEGORY = "other" as const;
+export const DEFAULT_CONDITION = "good" as const;
 
 export const PAYMENT_METHODS = ["Venmo", "Zelle", "Cash"] as const;
 

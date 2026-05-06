@@ -21,7 +21,7 @@ export type SaleItem = {
   id: string;
   slug: string;
   title: string;
-  price: number;
+  price: number | null;
   status: ItemStatus;
   category: Category;
   room: Room;

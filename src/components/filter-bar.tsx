@@ -58,17 +58,14 @@ function FilterGroup({ label, name, options }: FilterGroupProps) {
 export function FilterBar({
   rooms,
   categories,
-  statuses,
 }: {
   rooms: string[];
   categories: string[];
-  statuses: string[];
 }) {
   return (
-    <div className="grid gap-6 border-b border-zinc-200 pb-6 md:grid-cols-3">
+    <div className="grid gap-6 border-b border-zinc-200 pb-6 md:grid-cols-2">
       <FilterGroup label="Room" name="room" options={rooms} />
       <FilterGroup label="Category" name="category" options={categories} />
-      <FilterGroup label="Status" name="status" options={statuses} />
     </div>
   );
 }

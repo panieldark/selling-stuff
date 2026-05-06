@@ -1,25 +1,20 @@
-import { CATEGORIES, ROOMS, STATUS_OPTIONS } from "@/lib/constants";
 import { listItems } from "@/db/queries";
-import { FilterBar } from "@/components/filter-bar";
 import { ItemCard } from "@/components/item-card";
+import { WalkthroughVideo } from "@/components/walkthrough-video";
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
-  const params = await searchParams;
+const walkthroughVideos = [
+  {
+    src: "https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOU971XbCpHSP9X05m2YgKRkflBwQ4O6xWFyJNG",
+    title: "Walkthrough 1",
+  },
+  {
+    src: "https://un8fjydr5s.ufs.sh/f/WgIYCjxiYHOUj5U2dZKHv9pQ1iPr4NGecbKMLJnxR5wWkl3T",
+    title: "Walkthrough 2",
+  },
+] as const;
+
+export default async function Home() {
   const items = await listItems();
-  const room = typeof params.room === "string" ? params.room : undefined;
-  const category = typeof params.category === "string" ? params.category : undefined;
-  const status = typeof params.status === "string" ? params.status : undefined;
-
-  const filtered = items.filter((item) => {
-    if (room && item.room !== room) return false;
-    if (category && item.category !== category) return false;
-    if (status && item.status !== status) return false;
-    return true;
-  });
 
   return (
     <main className="min-h-screen bg-white px-3 py-3 text-black sm:px-5 sm:py-5">
@@ -39,6 +34,10 @@ export default async function Home({
               coming by. I&apos;m mostly looking to give things a home, because anything not claimed
               will be donated or thrown away.
             </p>
+            <p>
+              If there is no price mentioned, it&apos;s probably a smaller item and I didn&apos;t
+              have time to add. Just ask in person, I will give a good deal!
+            </p>
             <p>Open door, just come by and have a look, no hassle! I will leave you to yourself.</p>
             <div className="space-y-1 pt-2">
               <p>Apt 3081</p>
@@ -52,16 +51,32 @@ export default async function Home({
           </div>
         </header>
 
-        <FilterBar
-          rooms={[...ROOMS]}
-          categories={[...CATEGORIES]}
-          statuses={[...STATUS_OPTIONS]}
-        />
-
         <section className="pb-10">
-          {filtered.map((item) => (
+          {items.map((item) => (
             <ItemCard key={item.id} item={item} />
           ))}
+
+          <div className="space-y-5 border-b border-zinc-200 py-6">
+            <div className="max-w-3xl space-y-3 text-sm leading-6 text-black sm:text-[15px]">
+              <p>
+                For convenience, this is everything in the place, that you can either claim or buy
+                (yes even toilet paper, dryer sheets, glass tupperware, golf balls, protein
+                powder, size 9.5-10.5 shoes, <em>everything</em>)
+              </p>
+              <p>
+                I also have great starter golf clubs to come check out, 2016 Callaway Apex irons,
+                60deg-5 iron and 2018 epic speed driver. Will sell for super cheap, for the love
+                of the game!
+              </p>
+              <p>My place is a tornado (some of it from moving, some of it by default), don&apos;t judge me too hard!</p>
+            </div>
+
+            <div className="grid gap-4 md:grid-cols-2">
+              {walkthroughVideos.map((video) => (
+                <WalkthroughVideo key={video.src} src={video.src} title={video.title} />
+              ))}
+            </div>
+          </div>
         </section>
       </div>
     </main>
